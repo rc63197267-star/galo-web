@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://galo.local/contracts/api-v1.json",
+  "title": "Agente IA Galo API v1",
+  "description": "Contrato inicial independiente del proveedor cloud.",
+  "version": "1.0.0",
+  "operations": {
+    "health": { "method": "GET", "path": "/api/v1/health", "auth": false },
+    "register": {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "auth": false,
+      "body": { "email": "string" },
+      "response": { "token": "string", "user": "User" }
+    },
+    "anonymousSession": {
+      "method": "POST",
+      "path": "/api/v1/auth/anonymous",
+      "auth": false,
+      "response": { "token": "string", "user": "User" }
+    },
+    "me": { "method": "GET", "path": "/api/v1/me", "auth": true },
+    "listProjects": { "method": "GET", "path": "/api/v1/projects", "auth": true },
+    "createProject": {
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "auth": true,
+      "body": { "name": "string", "source": "empty|upload|github" }
+    },
+    "projectTree": { "method": "GET", "path": "/api/v1/projects/{project_id}/tree", "auth": true },
+    "readFile": { "method": "GET", "path": "/api/v1/projects/{project_id}/files/{path}", "auth": true },
+    "writeFile": { "method": "PUT", "path": "/api/v1/projects/{project_id}/files/{path}", "auth": true },
+    "createTask": {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/tasks",
+      "auth": true,
+      "body": { "instruction": "string", "mode": "plan|execute" }
+    },
+    "task": { "method": "GET", "path": "/api/v1/tasks/{task_id}", "auth": true },
+    "taskEvents": { "method": "GET", "path": "/api/v1/tasks/{task_id}/events?after={sequence}", "auth": true },
+    "approveTask": { "method": "POST", "path": "/api/v1/tasks/{task_id}/approve", "auth": true },
+    "terminal": {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/terminal",
+      "auth": true,
+      "body": { "command": "string" },
+      "response": { "command": "array", "returncode": "integer|null", "stdout": "string", "stderr": "string", "timed_out": "boolean" }
+    },
+    "chat": {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/chat",
+      "auth": true,
+      "body": { "instruction": "string" },
+      "response": { "id": "string|null", "model": "string", "output": "string" }
+    },
+    "gitStatus": { "method": "GET", "path": "/api/v1/projects/{project_id}/git/status", "auth": true },
+    "codexStatus": { "method": "GET", "path": "/api/v1/codex/status", "auth": true },
+    "codexConnect": {
+      "method": "POST",
+      "path": "/api/v1/codex/connect",
+      "auth": true,
+      "response": { "status": "awaiting_device_login|connected|failed", "url": "string|null", "code": "string|null" }
+    },
+    "codexDisconnect": { "method": "POST", "path": "/api/v1/codex/disconnect", "auth": true }
+  },
+  "error": {
+    "type": "object",
+    "required": ["request_id", "code", "message"],
+    "properties": {
+      "request_id": { "type": "string" },
+      "code": { "type": "string" },
+      "message": { "type": "string" },
+      "details": { "type": "object" }
+    }
+  }
+}

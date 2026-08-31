@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://galo.local/contracts/events-v1.json",
+  "title": "Agente IA Galo task events v1",
+  "type": "object",
+  "required": ["event", "task_id", "sequence", "at"],
+  "properties": {
+    "event": {
+      "type": "string",
+      "enum": ["task.created", "task.phase", "task.plan", "task.approval_required", "tool.started", "tool.output", "tool.finished", "task.artifact", "task.completed", "task.failed", "task.cancelled"]
+    },
+    "task_id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "at": { "type": "string", "format": "date-time" },
+    "phase": { "type": "string", "enum": ["queued", "analyzing", "planning", "awaiting_approval", "executing", "testing", "fixing", "completed", "failed", "cancelled"] },
+    "message": { "type": "string" },
+    "tool": { "type": "string" },
+    "output": { "type": "string" },
+    "approval_id": { "type": "string" },
+    "artifact": { "type": "object" }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://galo.local/contracts/tools-v1.json",
+  "title": "Agente IA Galo tools v1",
+  "version": "1.0.0",
+  "tools": {
+    "list_directory": { "risk": "read", "approval": false },
+    "read_file": { "risk": "read", "approval": false },
+    "search_code": { "risk": "read", "approval": false },
+    "analyze_project": { "risk": "read", "approval": false },
+    "create_file": { "risk": "write", "approval": true },
+    "edit_file": { "risk": "write", "approval": true },
+    "delete_file": { "risk": "destructive", "approval": true },
+    "run_command": { "risk": "execution", "approval": true, "allowed_executables": ["python", "python3", "node", "dart", "flutter", "pytest", "git"], "shell": false },
+    "run_tests": { "risk": "execution", "approval": true },
+    "build": { "risk": "execution", "approval": true },
+    "git_status": { "risk": "read", "approval": false },
+    "git_diff": { "risk": "read", "approval": false },
+    "git_commit": { "risk": "write", "approval": true },
+    "git_push": { "risk": "external_write", "approval": true },
+    "create_branch": { "risk": "write", "approval": true }
+  },
+  "dangerous_patterns": ["rm -rf", "DROP DATABASE", "git push --force", "git reset --hard", "mkfs", "shutdown", ":(){ :|:& };:"]
+}

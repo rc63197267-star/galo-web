@@ -1,0 +1,14 @@
+.env
+*.log
+secrets/
+data/
+workspaces/
+artifacts/
+*.pem
+*.key
+*.p12
+build/
+.dart_tool/
+.idea/
+*.iml
+local.properties
